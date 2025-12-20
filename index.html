@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Datos Personales</title>
+
+<style>
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #e6d9f7, #f4effc);
+    padding: 40px;
+}
+
+
+.contenedor {
+    max-width: 450px;
+    margin: auto;
+    background: #ffffff;
+    border: 1px solid #d6c6eb;
+    padding: 25px;
+}
+
+
+.cuadro {
+    border: 1px solid #e0d2f2;
+    padding: 20px;
+    margin-top: 15px;
+    background: #faf7ff;
+}
+
+
+h1, h2 {
+    text-align: center;
+    color: #5a3d8a;
+}
+
+
+label {
+    display: block;
+    margin-top: 10px;
+    color: #4b3b63;
+}
+
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #cbb7e6;
+    background: #ffffff;
+}
+
+
+button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 10px;
+    background: #7a5ca8;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #6a4c98;
+}
+
+
+#resultado {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>Registra tus Datos</h1>
+
+
+<div class="cuadro" id="pantallaFormulario">
+
+    <label>Nombre completo:</label>
+    <input type="text" id="nombre">
+
+    <label>Fecha de nacimiento:</label>
+    <input type="date" id="fecha">
+
+    <label>Sexo:</label>
+    <select id="sexo">
+        <option value="masculino">Masculino</option>
+        <option value="femenino">Femenino</option>
+    </select>
+
+    <label>Tipo de sangre:</label>
+    <input type="text" id="sangre">
+
+    <label>Altura (pulgadas):</label>
+    <input type="number" id="altura">
+
+    <label>Peso (kg):</label>
+    <input type="number" id="peso">
+
+    <button type="button" onclick="mostrarDatos()">Enviar</button>
+</div>
+
+<div class="cuadro" id="resultado"></div>
+
+</div>
+
+<script>
+function mostrarDatos() {
+
+    let nombre = document.getElementById("nombre").value;
+    let fecha = document.getElementById("fecha").value;
+    let sexo = document.getElementById("sexo").value;
+    let sangre = document.getElementById("sangre").value;
+    let alturaPulgadas = document.getElementById("altura").value;
+    let pesoKg = document.getElementById("peso").value;
+
+    let nacimiento = new Date(fecha);
+    let hoy = new Date();
+    let edad = hoy.getFullYear() - nacimiento.getFullYear();
+
+    let alturaCm = (alturaPulgadas * 2.54).toFixed(2);
+    let pesoLb = (pesoKg * 2.20462).toFixed(2);
+
+    let iconoSexo = sexo === "masculino" ? "♂️" : "♀️";
+
+    document.getElementById("pantallaFormulario").style.display = "none";
+
+    let resultado = document.getElementById("resultado");
+    resultado.style.display = "block";
+
+    resultado.innerHTML = `
+        <h2>Presentación</h2>
+
+        <p><strong>Holiii </strong> ${nombre}, es un gusto que estés en mi página web </p>
+
+        <p><strong>Tu edad es:</strong> ${edad} años</p>
+        <p><strong>Tu sexo:</strong> ${iconoSexo}</p>
+        <p><strong>Tu tipo de sangre es:</strong> ${sangre}</p>
+        <p><strong>Tu altura en cm es:</strong> ${alturaCm} cm</p>
+        <p><strong>Tu peso en lb es:</strong> ${pesoLb} lb</p>
+
+        <p style="margin-top:20px; text-align:center; color:#5a3d8a;">
+            💜 Gracias por visitar mi página web 💜 <br>
+            ¡Hasta pronto!
+        </p>
+
+        <button onclick="reiniciar()">Empezar de nuevo</button>
+    `;
+}
+
+function reiniciar() {
+    document.getElementById("pantallaFormulario").style.display = "block";
+    document.getElementById("resultado").style.display = "none";
+
+    document.getElementById("nombre").value = "";
+    document.getElementById("fecha").value = "";
+    document.getElementById("sexo").value = "masculino";
+    document.getElementById("sangre").value = "";
+    document.getElementById("altura").value = "";
+    document.getElementById("peso").value = "";
+}
+</script>
+
+</body>
+</html>
